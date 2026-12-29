@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vigor Empréstimos | Protótipo</title>
+<style>
+:root{color-scheme:dark;--bg:#080808;--panel:#141414;--line:#303030;--muted:#aaa;--white:#f7f7f7;--accent:#d7d7d7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{border-bottom:1px solid var(--line);padding:18px 5vw;display:flex;align-items:center;justify-content:space-between;gap:16px} .brand{font-weight:850;letter-spacing:.08em;font-size:19px}.brand span{display:block;font-size:10px;letter-spacing:.25em;color:var(--muted);font-weight:600}
+nav a{color:#ddd;text-decoration:none;margin-left:18px;font-size:14px}.wrap{max-width:1050px;margin:0 auto;padding:54px 22px}.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{color:#aaa;text-transform:uppercase;letter-spacing:.18em;font-size:11px;font-weight:700}h1{font-size:clamp(36px,6vw,60px);line-height:1.04;margin:14px 0 18px;letter-spacing:-.04em}.lead{color:#bdbdbd;max-width:490px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 20px 70px #0008}.panel h2{margin:0 0 5px;font-size:23px}.hint{color:var(--muted);font-size:13px;margin:0 0 20px}.field{display:block;margin:15px 0}.field span{display:block;font-size:13px;color:#ddd;margin-bottom:7px}input,select{width:100%;background:#090909;border:1px solid #3a3a3a;color:white;border-radius:10px;padding:13px;font:inherit;outline:none}input:focus,select:focus{border-color:#aaa}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{border:1px solid #444;border-radius:10px;padding:12px;text-align:center;cursor:pointer;color:#ddd}.choice input{width:auto;margin-right:6px;accent-color:white}.amount{margin:18px 0;padding:17px;border-radius:12px;background:#202020}.amount small{color:#aaa}.amount strong{display:block;font-size:28px;margin-top:3px}.btn{width:100%;border:0;border-radius:10px;padding:14px 18px;background:#f3f3f3;color:#090909;font-weight:800;font-size:15px;cursor:pointer}.btn:hover{background:#d8d8d8}.notice{font-size:12px;color:#aaa;margin-top:14px}.result{display:none;margin-top:15px;padding:13px;border:1px solid #555;border-radius:10px;color:#eee;font-size:14px}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:55px}.feature{border:1px solid var(--line);border-radius:14px;padding:18px;background:#101010}.feature b{display:block;margin-bottom:6px}.feature p{margin:0;color:#aaa;font-size:13px}footer{border-top:1px solid var(--line);padding:25px 5vw;color:#888;font-size:12px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.wrap{padding-top:35px}.features{grid-template-columns:1fr}nav a{margin-left:10px;font-size:12px}.panel{padding:20px}}
+</style>
+</head>
+<body>
+<header><div class="brand">VIGOR<span>EMPRÉSTIMOS</span></div><nav><a href="#simular">Simular</a><a href="#como-funciona">Como funciona</a></nav></header>
+<main class="wrap">
+<section class="hero">
+<div><div class="eyebrow">Protótipo demonstrativo</div><h1>Antecipação salarial com clareza.</h1><p class="lead">Faça uma simulação ilustrativa de antecipação de 50% ou 60% do seu salário. Confira os valores antes de enviar uma solicitação de demonstração.</p></div>
+<section class="panel" id="simular"><h2>Simule sua antecipação</h2><p class="hint">Preencha os dados fictícios para testar o protótipo.</p>
+<form id="requestForm">
+<label class="field"><span>Nome completo</span><input id="name" required placeholder="Seu nome" autocomplete="name"></label>
+<label class="field"><span>E-mail</span><input id="email" type="email" required placeholder="voce@email.com" autocomplete="email"></label>
+<label class="field"><span>WhatsApp</span><input id="phone" type="tel" required placeholder="(00) 00000-0000" autocomplete="tel"></label>
+<label class="field"><span>Salário mensal (R$)</span><input id="salary" type="number" min="1" step="0.01" required placeholder="Ex.: 2500"></label>
+<div class="field"><span>Percentual desejado</span><div class="choices"><label class="choice"><input type="radio" name="percent" value="50" checked>50%</label><label class="choice"><input type="radio" name="percent" value="60">60%</label></div></div>
+<div class="amount"><small>Valor estimado da simulação</small><strong id="amount">R$ 0,00</strong></div>
+<button class="btn" type="submit">Testar solicitação</button>
+<div class="result" id="result" role="status"></div>
+<p class="notice">Este protótipo não concede empréstimos, não aprova crédito, não recebe pagamentos e não transmite dados. Não informe CPF, RG, senhas ou documentos reais nesta demonstração.</p>
+</form></section></section>
+<section class="features" id="como-funciona"><div class="feature"><b>1. Simule</b><p>Informe um salário de teste e escolha 50% ou 60%.</p></div><div class="feature"><b>2. Revise</b><p>Confira o valor estimado antes de continuar.</p></div><div class="feature"><b>3. Próximas etapas</b><p>Uma operação real dependerá de análise, contratos claros e parceiro financeiro habilitado, quando aplicável.</p></div></section>
+</main><footer>Vigor Empréstimos — protótipo visual. Nenhuma oferta ou aprovação real de crédito.</footer>
+<script>
+const salary=document.getElementById('salary'),amount=document.getElementById('amount');
+function update(){const s=Math.max(0,Number(salary.value)||0),p=Number(document.querySelector('input[name="percent"]:checked').value);amount.textContent=(s*p/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});}
+salary.addEventListener('input',update);document.querySelectorAll('input[name="percent"]').forEach(x=>x.addEventListener('change',update));
+document.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();const name=document.getElementById('name').value.trim();const p=document.querySelector('input[name="percent"]:checked').value;document.getElementById('result').style.display='block';document.getElementById('result').textContent=`Demonstração concluída, ${name}. Sua simulação de ${p}% foi calculada neste navegador. Nenhuma solicitação foi enviada à empresa.`;});update();
+</script></body></html>
